@@ -48,7 +48,7 @@ ___
 * This is a property delegate from the **androidx.activity.viewmodels library**. It's used to get a ViewModel instance that's scoped to the Activity.
 
 # Approaches for DI
- ## 1. viewModels()
+ ## 1. Androidx.activity.viewmodels using viewModels()
  ### Mechanism
 ___
 * property delegate from the androidx.activity.viewmodels or androidx.fragment.app library.
@@ -57,8 +57,8 @@ ___
 * If the ViewModel has dependencies other than SavedStateHandle, you'll need to create a custom ViewModelProvider.Factory.
  ### Pros
 * Simplicity
-* No need for a factory
-* No need for a factory
+* No need for a factory (for view models with no dependencies)
+* Lifecycle Awareness: The ViewModel instance is automatically scoped to the Activity or Fragment lifecycle.
 ___
 ### Cons
 * Manual Dependency Management: If your ViewModel has dependencies (e.g., a repository, a use case, etc.), you need to manually create a ViewModelProvider.Factory to provide those dependencies. This can become verbose and complex as the number of dependencies grows.
@@ -71,4 +71,34 @@ ___
 * When your ViewModel has no dependencies or only depends on SavedStateHandle.
 * For very simple ViewModels where manual dependency management isn't a burden.
 * In small projects where you don't want to introduce a dependency injection library.
+___
+___
+ ## 2. Hilt
+ ### Mechanism
+___
+1. You annotate your ViewModel class with @HiltViewModel.
+2. You use the @Inject annotation in the ViewModel's constructor to have Hilt inject its dependencies.
+3. In your Activity or Fragment, you use the hiltViewModel() delegate to get the ViewModel instance.
+4. Hilt automatically generates the necessary ViewModelProvider.Factory and handles the dependency injection.
+
+ ### Pros
+* **Automatic Dependency Management**: Hilt handles the creation and injection of dependencies for you. You don't need to write any factory code.
+* Reduced Boilerplate: It significantly reduces the amount of boilerplate code compared to manual factory creation.
+* Testability: It makes your ViewModels much easier to test because you can easily mock or provide test dependencies.
+* Scalability: It scales well as your project grows and your ViewModels have more dependencies.
+* Ideal for sharing: It is ideal for sharing a ViewModel between different views.
+___
+### Cons
+* Learning Curve: There's a slight learning curve to understand how Hilt works.
+* Dependency: You need to add the Hilt library to your project.
+* Overhead: There is some overhead associated with using Hilt.
+___
+### When to use
+
+* When your ViewModel has dependencies.
+* In most medium to large-sized projects.
+* When you want to write testable code.
+* When you want to reduce boilerplate.
+* When you want to share a ViewModel between different views.
+
 
