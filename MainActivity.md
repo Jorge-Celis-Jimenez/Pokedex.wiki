@@ -17,6 +17,7 @@ class MainActivity : BindingActivity<ActivityMainBinding>(R.layout.activity_main
 ```
 Let's break down the code. 
 
+___
 ```
 @AndroidEntryPoint
 ```
@@ -32,6 +33,7 @@ class MainActivity : BindingActivity<ActivityMainBinding>(R.layout.activity_main
 * **R.layout.activity_main**: This is the layout resource for this activity.
 * Modern Practice: View Binding is a modern and recommended way to interact with views in Android. Using a custom base class to handle common setup is also a good practice for code organization.
 
+___
 ```
   @get:VisibleForTesting
   internal val viewModel: MainViewModel by viewModels()
@@ -44,3 +46,10 @@ class MainActivity : BindingActivity<ActivityMainBinding>(R.layout.activity_main
 
 **by viewModels()**: 
 * This is a property delegate from the **androidx.activity.viewmodels library**. It's used to get a ViewModel instance that's scoped to the Activity.
+
+# 2 approaches for DI
+**1. viewModels()**
+* property delegate from the androidx.activity.viewmodels or androidx.fragment.app library.
+* automatically creates or retrieves a ViewModel instance that's scoped to the Activity or Fragment
+* The ViewModel is created using a default ViewModelProvider.Factory if the ViewModel has no dependencies or only depends on SavedStateHandle.
+* If the ViewModel has dependencies other than SavedStateHandle, you'll need to create a custom ViewModelProvider.Factory.
