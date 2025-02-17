@@ -1,0 +1,33 @@
+```
+@AndroidEntryPoint
+class MainActivity : BindingActivity<ActivityMainBinding>(R.layout.activity_main) {
+
+  @get:VisibleForTesting
+  internal val viewModel: MainViewModel by viewModels()
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    onTransformationStartContainer()
+    super.onCreate(savedInstanceState)
+    binding {
+      adapter = PokemonAdapter()
+      vm = viewModel
+    }
+  }
+}
+```
+Let's break down the code. 
+
+```
+@AndroidEntryPoint
+```
+**@AndroidEntryPoint:**
+* This is a Hilt annotation which indicates that this MainActivity class is an entry point for Hilt to inject dependencies.
+
+```
+class MainActivity : BindingActivity<ActivityMainBinding>(R.layout.activity_main) {
+```
+* **MainActivity**: This is a standard Android Activity class.
+* **BindingActivity<ActivityMainBinding>**: Custom base class that handles View Binding setup.
+* **ActivityMainBinding**: This is a generated class from View Binding, which allows you to access views in your layout (activity_main.xml) in a type-safe way.
+* **R.layout.activity_main**: This is the layout resource for this activity.
+* Modern Practice: View Binding is a modern and recommended way to interact with views in Android. Using a custom base class to handle common setup is also a good practice for code organization.
