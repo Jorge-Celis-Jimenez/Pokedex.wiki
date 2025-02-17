@@ -101,4 +101,10 @@ ___
 * When you want to reduce boilerplate.
 * When you want to share a ViewModel between different views.
 
+### In summary
 
+* Hilt ViewModel Injection is generally the better approach, especially for projects of any significant size or complexity. It provides automatic dependency management, reduces boilerplate, and improves testability.
+* by viewModels() without dependencies is suitable for very simple ViewModels in small projects. If your ViewModel has dependencies, you should almost always use Hilt.
+* Hilt is ideal for sharing: If you want to share a ViewModel between different views, Hilt is the best approach.
+
+**The search results confirm that Hilt is the preferred approach for managing ViewModel dependencies. While by viewModels() is convenient for simple cases, Hilt's automatic dependency injection, reduced boilerplate, and improved testability make it the superior choice in most real-world Android projects. Recommendation Unless you have a very specific reason not to, use Hilt ViewModel Injection for your ViewModels. It's the modern, recommended, and more scalable approach.**
